@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mission Mzeghrubeli</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#070b14;
+  --surface:#0d1525;
+  --surface2:#111d32;
+  --teal:#00f5c4;
+  --teal-dim:#00f5c420;
+  --teal-mid:#00f5c460;
+  --text:#e8f0fe;
+  --muted:#6b7fa3;
+  --mono:'Space Mono',monospace;
+  --sans:'Inter',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7;overflow-x:hidden}
+
+/* Stars */
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+
+/* Sections */
+.section{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4rem 1.5rem;text-align:center}
+
+/* Hero */
+.radar-wrap{position:relative;width:180px;height:180px;margin:0 auto 2.5rem}
+.radar-ring{position:absolute;inset:0;border-radius:50%;border:1px solid var(--teal-mid);animation:pulse 3s ease-out infinite}
+.radar-ring:nth-child(2){animation-delay:1s;inset:-20px}
+.radar-ring:nth-child(3){animation-delay:2s;inset:-40px}
+@keyframes pulse{0%{opacity:.7;transform:scale(1)}100%{opacity:0;transform:scale(1.4)}}
+.mission-patch{width:180px;height:180px;border-radius:50%;background:var(--surface);border:2px solid var(--teal);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative;z-index:2}
+.patch-icon{font-size:56px;line-height:1}
+.patch-label{font-family:var(--mono);font-size:9px;color:var(--teal);letter-spacing:.2em;text-transform:uppercase}
+
+.hero-eyebrow{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.25em;text-transform:uppercase;margin-bottom:1rem}
+h1{font-family:var(--mono);font-size:clamp(2rem,7vw,3.8rem);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin-bottom:1rem;color:#fff}
+h1 span{color:var(--teal)}
+.hero-sub{font-size:1.1rem;color:var(--muted);max-width:380px;margin:0 auto 2.5rem}
+.scroll-hint{font-family:var(--mono);font-size:11px;color:var(--muted);letter-spacing:.15em;animation:bob 2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+/* Reveal */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;width:100%;max-width:700px;margin:2rem auto 0}
+.card{background:var(--surface);border:0.5px solid #1e2d4a;border-radius:16px;padding:1.5rem;text-align:left;transition:border-color .3s}
+.card:hover{border-color:var(--teal-mid)}
+.card-icon{font-size:28px;margin-bottom:.75rem}
+.card-title{font-family:var(--mono);font-size:13px;color:var(--teal);font-weight:700;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.08em}
+.card-text{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* Section heading */
+.section-eyebrow{font-family:var(--mono);font-size:11px;color:var(--teal);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.75rem}
+h2{font-size:clamp(1.6rem,4vw,2.4rem);font-weight:500;margin-bottom:1rem;color:#fff;max-width:500px}
+.section-body{font-size:1rem;color:var(--muted);max-width:440px;line-height:1.75}
+
+/* Role cards */
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:1rem;width:100%;max-width:600px;margin:2rem auto 0}
+.role-card{background:var(--surface);border:0.5px solid #1e2d4a;border-radius:16px;padding:1.5rem;text-align:center}
+.role-card.you{border-color:var(--teal-mid)}
+.role-badge{display:inline-block;font-family:var(--mono);font-size:10px;padding:3px 10px;border-radius:20px;margin-bottom:.75rem;letter-spacing:.1em;text-transform:uppercase}
+.role-badge.pilot{background:var(--teal-dim);color:var(--teal);border:0.5px solid var(--teal-mid)}
+.role-badge.ctrl{background:#1a1f2e;color:var(--muted);border:0.5px solid #2a3450}
+.role-name{font-size:1.1rem;font-weight:500;color:#fff;margin-bottom:.4rem}
+.role-desc{font-size:13px;color:var(--muted);line-height:1.6}
+
+/* Timeline */
+.timeline{width:100%;max-width:520px;margin:2rem auto 0;text-align:left}
+.tl-item{display:flex;gap:1rem;padding-bottom:1.5rem;position:relative}
+.tl-item:not(:last-child)::before{content:'';position:absolute;left:15px;top:32px;bottom:0;width:1px;background:linear-gradient(to bottom,var(--teal-mid),transparent)}
+.tl-dot{width:32px;height:32px;border-radius:50%;background:var(--surface);border:1.5px solid var(--teal);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;margin-top:2px}
+.tl-content{}
+.tl-phase{font-family:var(--mono);font-size:10px;color:var(--teal);letter-spacing:.15em;text-transform:uppercase;margin-bottom:2px}
+.tl-title{font-size:15px;font-weight:500;color:#fff;margin-bottom:2px}
+.tl-text{font-size:13px;color:var(--muted)}
+
+/* Rule */
+.rule-card{background:var(--surface2);border:1px solid var(--teal-mid);border-radius:16px;padding:2rem 2.5rem;max-width:480px;margin:0 auto}
+.rule-number{font-family:var(--mono);font-size:48px;font-weight:700;color:var(--teal);opacity:.3;line-height:1;margin-bottom:.5rem}
+.rule-text{font-size:1.2rem;font-weight:500;color:#fff;margin-bottom:.75rem}
+.rule-sub{font-size:14px;color:var(--muted)}
+
+/* CTA */
+.cta-section{padding-bottom:6rem}
+.cta-message{font-size:1rem;color:var(--muted);max-width:360px;margin:0 auto 2.5rem}
+.cta-btn{font-family:var(--mono);font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--teal);color:#070b14;border:none;padding:1rem 2.5rem;border-radius:50px;cursor:pointer;transition:transform .15s,box-shadow .15s;box-shadow:0 0 0 rgba(0,245,196,0)}
+.cta-btn:hover{transform:scale(1.04);box-shadow:0 0 32px rgba(0,245,196,.35)}
+.cta-btn:active{transform:scale(.97)}
+
+/* Accepted state */
+.accepted{display:none;flex-direction:column;align-items:center;gap:1rem;margin-top:2rem}
+.accepted.show{display:flex}
+.accepted-text{font-family:var(--mono);font-size:13px;color:var(--teal);letter-spacing:.1em;animation:blink 1s step-start infinite}
+@keyframes blink{50%{opacity:0}}
+.accepted-big{font-family:var(--mono);font-size:clamp(1.4rem,4vw,2rem);font-weight:700;color:#fff;animation:fadein .8s ease}
+@keyframes fadein{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+
+/* Divider */
+.divider{width:100%;max-width:600px;height:1px;background:linear-gradient(to right,transparent,#1e2d4a,transparent);margin:0 auto}
+
+/* Transmission label */
+.transmission{font-family:var(--mono);font-size:10px;color:var(--muted);letter-spacing:.2em;margin-bottom:3rem;opacity:.6}
+
+@media(max-width:500px){
+  .roles{grid-template-columns:1fr}
+  .rule-card{padding:1.5rem}
+}
+</style>
+</head>
+<body>
+
+<canvas id="stars"></canvas>
+
+<!-- HERO -->
+<section class="section">
+  <div class="radar-wrap reveal visible">
+    <div class="radar-ring"></div>
+    <div class="radar-ring"></div>
+    <div class="radar-ring"></div>
+    <div class="mission-patch">
+      <div class="patch-icon">🚀</div>
+      <div class="patch-label">Mzeghrubeli</div>
+    </div>
+  </div>
+  <div class="hero-eyebrow reveal visible">Incoming transmission</div>
+  <h1 class="reveal visible">Mission<br><span>Mzeghrubeli</span></h1>
+  <p class="hero-sub reveal visible">An uncharted region of space. A mission that has never been flown. And I need the right pilot.</p>
+  <div class="scroll-hint reveal visible">▼ &nbsp; scroll to continue</div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHO ARE YOU -->
+<section class="section reveal">
+  <div class="section-eyebrow">The crew</div>
+  <h2>Two people. One mission.</h2>
+  <p class="section-body">Every mission in history needed two people — the one at the controls, and the one on the other end of the signal.</p>
+  <div class="roles reveal">
+    <div class="role-card you">
+      <div class="role-badge pilot">Pilot</div>
+      <div class="role-name">You</div>
+      <div class="role-desc">You fly the ship. You make things happen. You figure things out. I picked you because you're already good at this.</div>
+    </div>
+    <div class="role-card">
+      <div class="role-badge ctrl">Mission Control</div>
+      <div class="role-name">Me</div>
+      <div class="role-desc">I give you the missions. I'm on the other end of Zoom, always. I'm learning this too — we discover things together.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHAT WE BUILD -->
+<section class="section reveal">
+  <div class="section-eyebrow">The mission</div>
+  <h2>We build real things.</h2>
+  <p class="section-body">The ship runs on code. We learn to speak to it — and then we build things that actually work.</p>
+  <div class="cards reveal">
+    <div class="card">
+      <div class="card-icon">🐍</div>
+      <div class="card-title">Python</div>
+      <div class="card-text">The main language of the ship. We start simple and build up to real games and websites.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🖥️</div>
+      <div class="card-title">Linux terminal</div>
+      <div class="card-text">The raw control panel. Same commands used on real servers. We both learn this from zero — together.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌐</div>
+      <div class="card-title">Web design</div>
+      <div class="card-text">We build things people can actually visit. Real websites, on the real internet.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE JOURNEY -->
+<section class="section reveal">
+  <div class="section-eyebrow">The journey</div>
+  <h2>Where we're going.</h2>
+  <div class="timeline reveal">
+    <div class="tl-item">
+      <div class="tl-dot">1</div>
+      <div class="tl-content">
+        <div class="tl-phase">Phase 1 · Weeks 1–4</div>
+        <div class="tl-title">Learn the ship</div>
+        <div class="tl-text">Terminal commands, Python basics, first tiny script we build together.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">2</div>
+      <div class="tl-content">
+        <div class="tl-phase">Phase 2 · Weeks 5–10</div>
+        <div class="tl-title">Build a game</div>
+        <div class="tl-text">You design it. You build it. A real game that actually runs.</div>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot">3</div>
+      <div class="tl-content">
+        <div class="tl-phase">Phase 3 · Weeks 11–20</div>
+        <div class="tl-title">Launch it to the world</div>
+        <div class="tl-text">We put everything on a real website. Anyone, anywhere, can visit it.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- THE RULE -->
+<section class="section reveal">
+  <div class="section-eyebrow">Mission protocol</div>
+  <h2>One rule only.</h2>
+  <div class="rule-card reveal">
+    <div class="rule-number">01</div>
+    <div class="rule-text">Try for 10 minutes before asking for help.</div>
+    <div class="rule-sub">Not because help is bad — help is great. But the moment just before something clicks is the most valuable moment in learning. We protect that moment.</div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CTA -->
+<section class="section cta-section reveal">
+  <div class="transmission">— end of transmission —</div>
+  <div class="section-eyebrow">Pilot, we need you</div>
+  <h2>Are you ready?</h2>
+  <p class="cta-message">I've been waiting for the right moment to go on this adventure with you. This is it.</p>
+  <button class="cta-btn" onclick="acceptMission()">Accept mission</button>
+  <div class="accepted" id="accepted">
+    <div class="accepted-text">▋ SIGNAL RECEIVED ▋</div>
+    <div class="accepted-big">Welcome to Mission Mzeghrubeli.</div>
+    <p style="font-size:14px;color:var(--muted);max-width:340px">Mission Control will be in touch. Get ready — we launch soon.</p>
+  </div>
+</section>
+
+<script>
+// Stars
+const canvas = document.getElementById('stars');
+const ctx = canvas.getContext('2d');
+let stars = [];
+function resize(){
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+function initStars(){
+  stars = Array.from({length:180},()=>({
+    x:Math.random()*canvas.width,
+    y:Math.random()*canvas.height,
+    r:Math.random()*1.2+.2,
+    o:Math.random()*.8+.1,
+    s:Math.random()*.3+.05
+  }));
+}
+function drawStars(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  stars.forEach(s=>{
+    s.o+=s.s*(Math.random()>.5?1:-1);
+    s.o=Math.max(.05,Math.min(.9,s.o));
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(200,220,255,${s.o})`;
+    ctx.fill();
+  });
+  requestAnimationFrame(drawStars);
+}
+window.addEventListener('resize',()=>{resize();initStars()});
+resize();initStars();drawStars();
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting) e.target.classList.add('visible');
+  });
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Accept
+function acceptMission(){
+  document.querySelector('.cta-btn').style.display='none';
+  document.getElementById('accepted').classList.add('show');
+  // Mini star burst
+  for(let i=0;i<40;i++){
+    stars.push({
+      x:canvas.width/2,
+      y:canvas.height/2,
+      r:Math.random()*2+.5,
+      o:1,
+      s:Math.random()*.5+.2
+    });
+  }
+}
+</script>
+</body>
+</html>
